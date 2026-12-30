@@ -71,6 +71,12 @@ the meaning of each ability.
 | 4 · Dilim | Mt. Makiling by night, alone | Playable |
 | 5 · Mayon | The last painting, coming apart on the volcano | Playable; the ending |
 
+Recent story updates add local-language dialogue across all five paintings: Tuwali Ifugao,
+Cebuano, Waray, Tagalog, and Central Bikol. The Payyo line still needs review by a native
+speaker. In Mayon, Lolo tells the story of Daragang Magayon, and the ending returns home as
+the apo greets Lola with *mano*. See the [regional-language notes](docs/REGIONAL_LINES.md)
+and [Mayon chapter notes](LEVEL_5.md).
+
 ## Quick start
 
 ### Requirements
@@ -95,6 +101,21 @@ For packaged playtests, build the self-contained Windows zip with
 `python3 tools/build_windows.py` or the macOS package with
 `python3 tools/build_macos.py`. The macOS telemetry workflow is documented in
 [`docs/PLAYTEST_MACOS.md`](docs/PLAYTEST_MACOS.md).
+
+### Download and play
+
+There are no prebuilt downloads published yet. Check [GitHub Releases](https://github.com/hyuuuan/OBRA/releases)
+for packages when they become available.
+
+- **Windows:** The `OBRA-windows.zip` package includes `game\OBRA.exe` and
+  `Play OBRA.bat`. Extract the whole zip, keep its folders together, then double-click
+  `Play OBRA.bat` (or `game\OBRA.exe`).
+- **macOS (Apple Silicon, M1 or later):** The `OBRA-macos.zip` package includes
+  `OBRA.app` and `Play OBRA.command`. Extract it and double-click `Play OBRA.command`;
+  do not launch `OBRA.app` directly.
+
+See the [Windows playtest guide](docs/PLAYTEST_WINDOWS.md) and
+[macOS playtest guide](docs/PLAYTEST_MACOS.md) for setup and first-launch details.
 
 **Development mode is on by default for everyone running from this repository.**
 The shared flag is `debug/dev_mode/enabled=true` in [`game/project.godot`](game/project.godot).

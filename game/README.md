@@ -3,6 +3,15 @@
 This folder is now a runnable Godot 4 project. The first screen captures a drawing,
 calls the Python backend, then spawns the entity returned by the classifier.
 
+## Recent story and language updates
+
+Each painting now includes dialogue in its region's language: Tuwali Ifugao, Cebuano, Waray,
+Tagalog, or Central Bikol. The Payyo line still needs native-speaker review; see the
+[regional-language notes](../docs/REGIONAL_LINES.md) for the full list and glosses.
+
+The Mayon story now includes Lolo's account of Daragang Magayon and ends back at Lola's house,
+where the apo greets her with *mano*. See the [Mayon chapter notes](../LEVEL_5.md).
+
 ## Project Flow
 
 1. Open this `game/` folder in Godot 4.x.
