@@ -3,6 +3,9 @@
 This folder is now a runnable Godot 4 project. The first screen captures a drawing,
 calls the Python backend, then spawns the entity returned by the classifier.
 
+[Download](https://github.com/hyuuuan/OBRA/archive/refs/heads/main.zip) the full source ZIP
+to get the project files. It does not contain a prebuilt Windows `.exe` or macOS app.
+
 ## Recent story and language updates
 
 Each painting now includes dialogue in its region's language: Tuwali Ifugao, Cebuano, Waray,

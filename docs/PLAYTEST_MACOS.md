@@ -1,5 +1,9 @@
 # macOS playtest: the build and telemetry
 
+This is an internal project-team guide for checking the macOS package and collecting playtest
+data. [Download](https://github.com/hyuuuan/OBRA/archive/refs/heads/main.zip) the project
+source ZIP if needed; it is not the playable macOS package.
+
 The macOS package is `OBRA-macos.zip`. It contains the universal Godot app, the
 local drawing recogniser, the model, and its own Python (3.12, in `.venv`), so it
 runs on a Mac with no Python installed. The recogniser needs an Apple Silicon Mac

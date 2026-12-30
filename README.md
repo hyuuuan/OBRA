@@ -104,8 +104,15 @@ For packaged playtests, build the self-contained Windows zip with
 
 ### Download and play
 
-There are no prebuilt downloads published yet. Check [GitHub Releases](https://github.com/hyuuuan/OBRA/releases)
-for packages when they become available.
+[Download](https://github.com/hyuuuan/OBRA/archive/refs/heads/main.zip) the current source
+as a ZIP. This is the project source, not a prebuilt game: it does not include
+`game\OBRA.exe` or `OBRA.app`. Unzip it, then use the launchers above; Godot 4.7 and Python
+3.10 or newer are required.
+
+Prebuilt game packages are not published yet. Check
+[GitHub Releases](https://github.com/hyuuuan/OBRA/releases) for them when available.
+
+When published, the standalone packages will have these layouts:
 
 - **Windows:** The `OBRA-windows.zip` package includes `game\OBRA.exe` and
   `Play OBRA.bat`. Extract the whole zip, keep its folders together, then double-click

@@ -1,8 +1,12 @@
-# Windows playtest: the build, and the telemetry
+# Windows playtest: package build and telemetry
 
 The playtest build is one zip, `OBRA-windows.zip`. It holds the game, the drawing recogniser,
-the model and a private copy of Python. School PCs need nothing installed, no admin rights
-and no internet.
+the model and a private copy of Python. A Windows machine running the package does not need
+Python installed, administrator rights or internet access.
+
+This is an internal project-team guide for building and checking the package and collecting
+playtest data. [Download](https://github.com/hyuuuan/OBRA/archive/refs/heads/main.zip) the
+project source ZIP if needed; it is not the playable Windows package.
 
 ## What is in the zip
 
@@ -38,13 +42,14 @@ On the first launch it creates `gamesession\` beside `Play OBRA.bat`.
    ```
    The output is `build/windows/OBRA-windows.zip`. `build/` is gitignored, so never commit it.
 
-## Before the class: a 5-minute check on one school PC
+## Before a playtest: a 5-minute Windows check
 
-Use the PC and the account the class will use.
+Use the Windows machine and account intended for the playtest.
 
-1. Copy the zip to the PC's **Desktop** (or Documents) and unzip it there, not on the USB stick.
+1. Copy the zip to the PC's **Desktop** (or Documents) and unzip it there, not on removable media.
 2. Double-click `Play OBRA.bat`. If **"Windows protected your PC"** appears, click *More info*,
-   then *Run anyway*. If nothing opens at all, the school blocks programs (see *Known risks*).
+   then *Run anyway*. If nothing opens, check Windows Security notifications and the machine's
+   application-control policy (see *Known risks*).
 3. The title screen should show "Getting the drawing recogniser ready…". On a PC's first start
    this can take a minute or two while Windows Defender scans Python. Wait for it to go away.
 4. Choose **New Game**, then draw anything at the first canvas. It should be recognised
@@ -55,27 +60,28 @@ Use the PC and the account the class will use.
    It should hold one `session_….jsonl` and one `backend_….jsonl`.
 7. Run `Collect playtest data.bat` with the code `TEST` and answer **Y** to clear the PC.
    Delete the `TEST` folder afterwards.
-8. Log off, log back on, and look at step 6's folder again. If it is gone, the PC resets
-   itself (Deep Freeze or a roaming profile). **Collect before anyone logs off.**
+8. Sign out and back in, then check step 6's folder again. If it is gone, the machine resets
+   its user data between sessions. **Collect before signing out.**
 
-## On the day
+## Running playtest sessions
 
-**Set up each PC:** copy and unzip the zip, start the game once, and wait out the first start
+**Set up each machine:** copy and unzip the zip, start the game once, and wait out the first start
 (check step 3).
 
-**For each player:**
+**For each participant:**
 
-1. Give them a participant code that is unique across every PC, such as `PC03-01`. Write the
+1. Assign an anonymous participant code unique across all machines, such as `WIN01-01`. Write the
    code down; never their name.
-2. They choose **New Game** and play.
-3. When they finish, quit the game from its menu. Closing the window also works.
+2. Choose **New Game** and play.
+3. When the session is finished, quit the game from its menu. Closing the window also works.
 4. Double-click `Collect playtest data.bat`, type the code and answer **Y** to clear the PC.
-   - Run the collector from the package the player used. It saves to `playtest-data\<code>\`
+   - Run the collector from the package used for the session. It saves to `playtest-data\<code>\`
      beside the `.bat`.
    - Clearing removes the progress, the kept drawings, the checkpoints and the telemetry, so the
-     next player starts fresh, and their data never mixes with anyone else's.
+     next session starts fresh, and the data stays separate.
 
-**At the end:** copy every PC's `playtest-data` folder onto the USB stick before logging off.
+**At the end:** copy each machine's `playtest-data` folder to the team's collection location
+before signing out.
 
 ### Where the files are, and copying them by hand
 
@@ -87,11 +93,12 @@ Use this if the `.bat` files are blocked.
 | `gamesession\telemetry\backend_<UTC date>.jsonl` | The recogniser's, one per day, appended across launches |
 | `gamesession\profile.json` | The save's progress counts |
 
-To collect by hand after each player:
+To collect by hand after each participant:
 
 1. Quit the game.
 2. Open `gamesession\` inside the package they used.
-3. Copy the `telemetry` folder and `profile.json` into `<USB>\playtest-data\<code>\`.
+3. Copy the `telemetry` folder and `profile.json` into
+   `<COLLECTION>\playtest-data\<code>\`.
 4. Delete the `telemetry`, `drawings` and `checkpoints` folders and `profile.json`.
 
 The backend file is shared by every launch that day, so clearing after each player is what
@@ -104,11 +111,11 @@ Put every `playtest-data` folder in one place, outside the repo, then run:
 
 ```bash
 .venv/bin/python tools/aggregate_telemetry.py ~/obra-playtest/ --out ~/obra-playtest/report.json
-.venv/bin/python tools/aggregate_telemetry.py ~/obra-playtest/PC03-01/
+.venv/bin/python tools/aggregate_telemetry.py ~/obra-playtest/WIN01-01/
 ```
 
-The tool reads every `.jsonl` under a folder. The first command reports the whole class, and the
-second reports one player. It gives:
+The tool reads every `.jsonl` under a folder. The first command reports all collected sessions,
+and the second reports one participant. It gives:
 
 - **Recognition:**
   - the redraw rate, also at the fixed 0.60 floor;
@@ -151,12 +158,13 @@ The participant code is the only link between a person and their data. Keep any 
 pairs codes with names, such as consent forms, on paper or separately, never in
 `playtest-data`.
 
-## Known risks on school PCs
+## Known Windows environment constraints
 
-These can only be checked on a real PC:
+These need to be checked on the Windows machine used for the playtest:
 
-- **Programs blocked:** AppLocker, or no running from Desktop/USB. Ask IT to allow the folder,
-  or try Documents.
+- **Programs blocked:** AppLocker or other application-control rules may prevent running the
+  package from some locations. Use a location approved by the machine administrator and follow
+  that machine's policies; do not bypass them.
 - **The recogniser's first start:** Defender scanning it can take minutes on a slow PC. The
   game waits and says so; later starts are fast.
 - **Microsoft's C++ runtime:** onnxruntime needs `MSVCP140.dll` and `MSVCP140_1.dll`. The zip
@@ -164,7 +172,7 @@ These can only be checked on a real PC:
   Visual C++ Redistributable. If a drawing still fails with "…DLL load failed…", the PC is
   probably older than Windows 10.
 - **Graphics:** an old GPU without Vulkan or D3D12 falls back to OpenGL (Compatibility). If the
-  game does not open, try another PC.
+  game does not open, try a compatible Windows machine.
 - **Ports:** the recogniser uses an OS-assigned port on 127.0.0.1. It is loopback
   only, so there should be no firewall prompt. If one appears, *Cancel* is fine.
-- **Reset on log-off:** see check step 8.
+- **Reset on sign-out:** see check step 8.
