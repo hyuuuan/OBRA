@@ -282,6 +282,6 @@ Mathematics, University of San Carlos, Cebu, Philippines.
 
 ## License
 
-O.B.R.A. is a thesis project and is not open source. You may read it on GitHub. Only the authors,
-and the thesis examiners and playtesters they invite, may download or run it. Any other use,
-including in other academic work, needs written permission from the authors. See [LICENSE](LICENSE).
+O.B.R.A. is not open source. You may read the code. Only the authors, and the thesis examiners
+and playtesters they invite, may download or run it.
+Any other use needs written permission from its authors. See [LICENSE](LICENSE).
