@@ -79,6 +79,9 @@ and [Mayon chapter notes](LEVEL_5.md).
 
 ## Quick start
 
+These steps are for the authors, and the thesis examiners and playtesters they invite. See
+[License](#license).
+
 ### Requirements
 
 - [Godot 4.7](https://godotengine.org/download/archive/4.7-stable/) standard
@@ -276,3 +279,9 @@ Mathematics, University of San Carlos, Cebu, Philippines.
 - Sketches: Google's [Quick, Draw!](https://github.com/googlecreativelab/quickdraw-dataset), CC BY 4.0.
 - Commonsense knowledge: [ConceptNet](https://conceptnet.io), CC BY-SA 4.0.
 - Outside evaluation: the TU-Berlin sketch dataset (Eitz, Hays, and Alexa, 2012).
+
+## License
+
+O.B.R.A. is not open source. You may read the code. Only the authors, and the thesis examiners
+and playtesters they invite, may download or run it.
+Any other use needs written permission from its authors. See [LICENSE](LICENSE).
